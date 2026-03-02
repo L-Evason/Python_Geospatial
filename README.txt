@@ -4,7 +4,7 @@ To initialise the database container rename .env.example to .env and then run th
 -- docker compose up -d db ---> starts the PostgreSQL database
 -- docker compose run --rm setup-data
 
-If the set up phase ecounters an error run the following commands
+If the set up phase encounters an error run the following commands
     -- docker compose down -v
     -- docker compose build --no-cache OR docker compose build --no-cache setup-data
     -- docker compose up -d db

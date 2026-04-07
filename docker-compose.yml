@@ -17,6 +17,16 @@ services:
       timeout: 5s
       retries: 5
   
+  api:
+    build: ./api
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
+    ports:
+      - "8000:8000"
+
   setup-data:
     profiles: ["setup"]
     build: ./setup
@@ -26,6 +36,21 @@ services:
     environment:
       DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
       OSM_REGION: ${OSM_REGION}
+    volumes:
+    - ./cache:/data
+  
+  test:
+    profiles: ["test"]
+    build: ./tests
+    depends_on:
+      db:
+        condition: service_healthy
+      api:
+        condition: service_started
+    environment:
+      DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@db:5432/${POSTGRES_DB}
+      OSM_REGION: ${OSM_REGION}
+      API_URL: http://api:8000
 
 volumes:
   pg_data:

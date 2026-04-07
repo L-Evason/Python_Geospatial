@@ -1,1 +1,10 @@
 .env
+.gitignore
+setup/PyDownloadScript.py
+osm_sample_output.txt
+osm_transport_samples.txt
+osm_maxspeed_samples.txt
+/cache
+api/api_test.py
+api/__pycache__
+Notes.txt

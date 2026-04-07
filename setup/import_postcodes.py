@@ -99,9 +99,34 @@ def load_postcodes():
     conn.close()
     print(f"Done. {total_inserted} postcodes inserted.")
 
+def postcode_cleanup():
+    print("Connecting...")
+    conn = connect_db()
+    cur = conn.cursor()
+
+    print("Removing distal postcodes...")
+    cur.execute("""
+        DELETE FROM postcodes
+        WHERE id IN (
+            SELECT p.id
+            FROM postcodes p
+            WHERE NOT EXISTS (
+                SELECT 1 FROM ways w
+                WHERE ST_DWithin(p.geom, w.geom, 0.005)
+                LIMIT 1
+            )
+        )
+    """)
+    print(f"✓ Removed {cur.rowcount} distal postcodes")
+
+    conn.commit()
+    cur.close()
+    conn.close()
+
 if __name__ == "__main__":
     try:
         load_postcodes()
+        postcode_cleanup()
     except Exception as e:
         print(f"✗ Error: {e}", flush=True)
         import traceback

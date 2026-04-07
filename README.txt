@@ -23,6 +23,9 @@ You can open a postgreSQL shell in a terminal or with cmd rooted at the parent d
     -- docker exec -it python_geospatial-db-1 psql -U map_maker -d isochrone
 You can run sql commands on the db from this shell if you wish to do so
 
+If you wish to confirm the saved JSON and its file size run
+    -- docker run --rm -v osm_cache:/data alpine ls -lh /data/
+
 If the default region has not been changed this should return ~ 
     count
     -------
@@ -40,6 +43,13 @@ This is to avoid conflicts with any local postgres instances that may be running
 The database name, user, and password can be changed by editing the .env file.
 You can also change the download target region as well.
 
+
+To start the app the api layer must be built and then started
+If the api layer has not been built run the below
+    -- docker compose build --no-cache api
+
+To run the api use the command
+    -- docker compose run --rm api
 
 
 ----------------------------------------------------------------------------------------------------
